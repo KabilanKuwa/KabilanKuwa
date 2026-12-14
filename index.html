@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>四羽鼎玉島・3D 導覽</title>
+<title>四羽功房_鼎玉島・3D 導覽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@ button.t.on{background:#f2b705;color:#3a2a00;border-color:#f2b705}
 
 @media (min-width:901px){#side{left:16px;top:16px;bottom:auto;width:clamp(260px,22vw,380px);min-width:0;max-width:none;height:auto;max-height:calc(100% - 32px);padding:18px 20px 20px;border:1px solid var(--ln);border-radius:18px}#side h1{font-size:clamp(22px,2.2vw,30px);margin-bottom:10px}#cur{left:calc(clamp(260px,22vw,380px) + 32px)}}
 
-/* 版面對調：四羽鼎玉島資訊＋全景／自動導覽放在上方欄，島嶼名稱與簡介放在左側 */
+/* 版面對調：四羽功房_鼎玉島資訊＋全景／自動導覽放在上方欄，島嶼名稱與簡介放在左側 */
 @media (min-width:901px){
 #side{left:0;right:0;top:0;bottom:auto;width:auto;max-width:none;min-width:0;height:auto;max-height:none;display:flex;align-items:center;gap:22px;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;border:0;border-bottom:1px solid var(--ln);border-radius:0;overflow:visible}
 #side .kick{display:none}
@@ -240,6 +240,7 @@ body{line-height:1.8}
 //   pinned   true＝在「該島／該島群的文章列表」置頂（顯示「📌 置頂」徽章與金色微光邊框）；false 或不寫＝一般文章。
 //            群島全景的「最新文章」仍只依日期排序，不受置頂影響。
 //   title    文章標題
+//   summary  一句話摘要（滑鼠停在左側文章卡片上時顯示）；可留空
 //   date     YYYY-MM-DD；列表會依日期由新到舊自動排序
 //   content  內文，以 \n\n 分段，支援 HTML：圖片 <img src='圖片網址' alt='說明'>、連結 <a href='https://網址'>文字</a>（自動新分頁開啟）
 // JSON 注意：字串一律用雙引號 ""；內文中的雙引號要寫成 \"（HTML 屬性建議改用單引號 '）；最後一筆後面不能有逗號；不能寫註解。
@@ -259,7 +260,7 @@ function loadArticles(){
  .then(d=>{
   if(!Array.isArray(d))throw new Error('articles.json 的最外層必須是陣列 [ ... ]');
   const ok=d.filter(p=>p&&p.tag&&p.title);
-  blogPosts=ok.map(p=>({tag:String(p.tag),pinned:p.pinned===true,title:String(p.title),date:String(p.date||''),content:String(p.content||'')}));
+  blogPosts=ok.map(p=>({tag:String(p.tag),pinned:p.pinned===true,title:String(p.title),date:String(p.date||''),summary:String(p.summary||''),content:String(p.content||'')}));
   if(ok.length!==d.length)console.warn('articles.json 有 '+(d.length-ok.length)+' 筆缺少 tag 或 title，已略過');
   const bad=new Set(ISL.map(s=>s.name));blogPosts.forEach(p=>{if(!bad.has(p.tag))console.warn('找不到對應的島嶼標籤：',p.tag,'（文章：'+p.title+'）')});
   render()})
@@ -1297,7 +1298,7 @@ function setHover(i){if(i===hovI)return;if(hovI>=0)labels[hovI].classList.remove
 cv.addEventListener('pointermove',e=>{if(P.size||e.pointerType!=='mouse')return;const n=performance.now();if(n-hovT<50)return;hovT=n;setHover(islandAt(e.clientX,e.clientY))});
 cv.addEventListener('pointerleave',()=>setHover(-1));
 
-// ===== 畫面資訊：左側資訊欄（四羽鼎玉島／群島簡介／各島嶼連結文章）＋右上島嶼資訊 =====
+// ===== 畫面資訊：左側資訊欄（四羽功房_鼎玉島／群島簡介／各島嶼連結文章）＋右上島嶼資訊 =====
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),pad=n=>String(n).padStart(2,'0');
 const ITEMS={0:[['紅磚青瓦小屋','建築'],['前庭與後院','庭園'],['倒六角錐底座','島體']],1:[['卷軸雕像（躺姿、半開）','雕像'],['綠色雙層基座','基座']],2:[['8 個石台座（壹至捌）','橘色系'],['左右對稱兩群','排列']],16:[['8 個石台座（一至八）','藍色系'],['左右對稱兩群','排列']],3:[['八角階台（四層＋圓柱）','建築'],['15 個黑白色塊','領出入落開抵迎合…']],15:[['八角階台（含八面斜坡）','建築'],['17 個色塊','肘擠靠…定進退顧盼']],4:[['丹田山（四層六角台階＋六角錐）','黃色系'],['太陽（上空、三軸自轉）','發光體']],5:[['紅色方形平台＋黑色圓台','平台'],['金色經絡人偶（一手指天）','人偶']],6:[['半透明深藍小屋','建築'],['屋內光點','動態']],7:[['問號雕像（自轉）','雕像'],['三層階梯平台','平台']],17:[['石中劍雕像','雕像'],['台地（含四級階梯）','平台']],8:[['6 棟小屋','建築'],['弓箭雕像','雕像'],['灰色長方形地磚','地面']],9:[['雙馬車雕像（一座半透明）','雕像'],['深灰高台','基座'],['灰色長方形地磚','地面']],10:[['紅色六邊形露臺','平台'],['古箏雕像','雕像'],['灰色長方形地磚','地面']],11:[['中式祭壇（石階＋供桌）','建築'],['作揖人像','人像'],['灰色長方形地磚','地面']],12:[['6 個書櫃（六邊形排列）','書櫃'],['深灰平台＋白色圓桌','平台'],['灰色長方形地磚','地面']],13:[['全息投影電腦（12 個螢幕）','設備'],['藍色網格光立方體','發光體'],['浮現的綠色方程式','動態']],14:[['藍色基座與六角錐','雕像'],['發光立方體（懸浮自轉）','發光體'],['灰色長方形地磚','地面']]};
 // 各島文章（標題為示意；於 ARTURL 填入實際網址後，列表會變成外部連結）
@@ -1306,7 +1307,7 @@ const ARTURL={};
 const grpName=i=>{const g=GR.find(g=>g.ix.includes(i));return g?g.name:'群島'};
 function renderSide(){
  const list=ORD.map(i=>{const s=ISL[i],u=ARTURL[s.num];return `<a class="art${i===cur?' on':''}" data-i="${i}" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:'href="#"'}><span class="tx"><b>${esc(s.name)}</b><small>${esc(ART[s.num]||'')}</small></span><span class="go">${u?'↗':'›'}</span></a>`}).join('');
- $('side').innerHTML=`<div class="kick">3D 導覽</div><div class="brand"><div class="ttl"><h1>四羽鼎玉島</h1><button class="t${cur===-1?' on':''}" data-a="ov">全景</button></div><nav class="links" aria-label="聯絡與社群連結"><a class="lk" href="https://www.facebook.com/masa.aznable/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a><a class="lk" href="https://www.threads.com/@kabilankuwa" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a></nav></div><div class="intro"><p><b>羽毛</b>是身體結構、細節掌握。</p><p><b>羽翼</b>是運作機制、體能協作。</p><p><b>羽音</b>是現象範圍、對待呼應。</p><p><b>羽化</b>是消息盈虛、昇華質變。</p><p class="sum">此四羽為人體精準控制之法，成就鼎玉之身。</p></div><div class="btns"><button class="t${tour?' on':''}" data-a="tour">${tour?'停止導覽':'自動導覽'}</button></div>`}
+ $('side').innerHTML=`<div class="kick">3D 導覽</div><div class="brand"><div class="ttl"><h1>四羽功房_鼎玉島</h1><button class="t${cur===-1?' on':''}" data-a="ov">全景</button></div><nav class="links" aria-label="聯絡與社群連結"><a class="lk" href="https://www.facebook.com/masa.aznable/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a><a class="lk" href="https://www.threads.com/@kabilankuwa" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a></nav></div><div class="intro"><p><b>羽毛</b>是身體結構、細節掌握。</p><p><b>羽翼</b>是運作機制、體能協作。</p><p><b>羽音</b>是現象範圍、對待呼應。</p><p><b>羽化</b>是消息盈虛、昇華質變。</p><p class="sum">此四羽為人體精準控制之法，成就鼎玉之身。</p></div><div class="btns"><button class="t${tour?' on':''}" data-a="tour">${tour?'停止導覽':'自動導覽'}</button></div>`}
 const GDESC={'八段錦島':'以八段錦的動作為例，用奇經八脈之法練體器控制力，由經筋轉經絡感控十二正經的精氣流行。','太極拳島':'太極拳十三勢：一元兩儀四象八卦。太極拳十三式：八法五步。每一式皆有十三勢。八法四正練體，八法四隅練用，後法包含前法，於靠法總成。五步進退是對待，顧盼是領域，定是當下。','六藝島':'禮、樂、射、御、書、數為中國古代文人世家養成的學科，其基本在於對待、流行、身心控制、領導統御、文字的力量、通性與模式，透過力勁精氣神意息的訓練來獲得人體精準感控力，掌握六藝的根本而發展成全人。'};
 let reading=null,vo=0,voT=0;
 const isMob=()=>innerWidth<=900,SW=()=>Math.min(400,Math.max(280,innerWidth*.24));
@@ -1318,7 +1319,7 @@ function renderCur(){
  if(s){chip=s.name;intro=s.d;list=postsFor([cur]);ttl=`文章（${list.length}）`}
  else if(gg){chip=gg.name;intro=GDESC[gg.name]||(gg.name+'由 '+gg.ix.length+' 座島組成：'+gg.ix.map(i=>ISL[i].name).join('、')+'。');list=postsFor(gg.ix);ttl=`文章（${list.length}）`}
  else{chip='群島全景';intro='中央一師為核心價值，周圍群島為成就一師之法。點選任一座島，閱讀這座島的文章。';list=byDate().slice(0,8);ttl='最新文章'}
- $('cur').innerHTML=`<div><span class="chip">${esc(chip)}</span></div><p class="intro2">${esc(intro)}</p><div class="sec2">${ttl}</div><div class="plist">${list.length?list.map(p=>`<button class="pc${p.pinned===true&&(s||gg)?' pin':''}${p.i===reading?' on':''}" data-p="${p.i}"><b>${p.pinned===true&&(s||gg)?'<i class="pinb">📌 置頂</i>':''}${esc(p.title)}</b><span>${esc(p.date)}${s||gg?'':'　・　'+esc(p.tag)}</span></button>`).join(''):'<div class="none">這座島還沒有文章</div>'}</div>`}
+ $('cur').innerHTML=`<div><span class="chip">${esc(chip)}</span></div><p class="intro2">${esc(intro)}</p><div class="sec2">${ttl}</div><div class="plist">${list.length?list.map(p=>`<button class="pc${p.pinned===true&&(s||gg)?' pin':''}${p.i===reading?' on':''}" data-p="${p.i}"${p.summary?` title="${esc(p.summary)}"`:''}><b>${p.pinned===true&&(s||gg)?'<i class="pinb">📌 置頂</i>':''}${esc(p.title)}</b><span>${esc(p.date)}${s||gg?'':'　・　'+esc(p.tag)}</span></button>`).join(''):'<div class="none">這座島還沒有文章</div>'}</div>`}
 // 第二階段：開啟文章（島嶼移到右側 1/3、中央浮出紙質閱讀視窗）
 // content 支援 HTML（<img>、<a> 等）；空白行分段，已是區塊標籤（p、div、figure、img、h1–h6…）開頭的段落則原樣輸出
 const BLK=/^\s*<(p|div|figure|h[1-6]|ul|ol|blockquote|img|table|hr|pre)\b/i;
