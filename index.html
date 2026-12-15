@@ -222,12 +222,67 @@ body{line-height:1.8}
 #artErr p{margin:0}
 #artErr code{background:rgba(0,0,0,.08);padding:1px 6px;border-radius:4px;font-size:13px;word-break:break-all}
 #artErr button{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:18px;cursor:pointer;color:#2b2620}
+
+/* ===== 手機版（≤ 768px）：上／中／下三段式 ===== */
+#side .ct{display:none}
+#nav,#ctc{display:none}
+#reader .rxm{display:none}
+@media (max-width:768px){
+:root{--tb:calc(52px + env(safe-area-inset-top,0px));--nb:25vh}
+@supports (height:1dvh){:root{--nb:25dvh}}
+canvas,.tag{display:none!important}
+/* 上：精簡資訊列 */
+#side{left:0;right:0;top:0;bottom:auto;width:auto;height:var(--tb);max-height:none;box-sizing:border-box;display:flex;align-items:center;padding:env(safe-area-inset-top,0px) 12px 0;overflow:hidden;border:0;border-bottom:5px solid #000!important;border-radius:0;z-index:25}
+#side .kick,#side .intro,#side .links,#side .btns{display:none!important}
+#side .brand{flex:1;min-width:0;flex-direction:row;align-items:center;gap:0}
+#side .ttl{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+#side h1,#side .brand h1{margin:0 auto 0 0;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#side .ttl .t{flex:none;height:30px;padding:0 12px;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap}
+#side .ct{display:inline-flex;align-items:center}
+@media (max-width:360px){#side h1,#side .brand h1{font-size:15px}#side .ttl .t{padding:0 9px;font-size:12px}}
+/* 中：文章列表（獨立捲動） */
+#cur{position:fixed;left:0!important;right:0!important;top:var(--tb)!important;bottom:var(--nb)!important;width:auto!important;height:auto!important;max-height:none!important;display:block!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:14px 16px 20px!important;border:0!important;border-radius:0!important;z-index:5}
+#cur .intro2{margin:10px 0 2px;font-size:13.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#cur .sec2{margin:12px 0 8px;padding-top:10px}
+#cur .plist{overflow:visible;flex:none;gap:10px}
+.pc{padding:13px 15px}
+.pc b{font-size:15.5px}
+/* 中：全文閱讀（與列表同一個區塊，平滑切換） */
+#reader{left:0;right:0;top:var(--tb);bottom:var(--nb);z-index:12;border:0!important;border-radius:0!important;box-shadow:none;transform:translateY(14px)}
+#reader.show{transform:none}
+#reader .rx{position:static;display:inline-flex;align-items:center;align-self:flex-start;flex:none;margin:10px 0 0 14px;height:38px;padding:0 16px;border:2px solid #000;border-radius:999px;background:#f2b705;color:#3a2a00;font-size:14px;font-weight:700}
+#reader .rxd{display:none}#reader .rxm{display:inline}
+#reader .rh{padding:10px 18px 10px}
+#reader h2{font-size:21px;margin:8px 0 2px}
+#reader .rb{padding:14px 18px 36px;font-size:16px}
+/* 下：俯視剪影島嶼導航（固定在底部 25% 高度） */
+#nav{display:block;position:fixed;left:0;right:0;bottom:0;height:var(--nb);box-sizing:border-box;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);border-top:5px solid #000;background:var(--mbg,#cdeaf8);--mbg:#cdeaf8;--mfl:#fff;--mst:#86bdd9;--mbr:#8fd0ee;--mlb:#1d4d63;--mgl:.2;touch-action:manipulation}
+#nav svg{display:block;width:100%;height:100%}
+#nav .isl{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#nav .bd{fill:var(--mfl);stroke:var(--mst);stroke-width:4;stroke-linejoin:round}
+#nav .gl{fill:none;stroke:#ffd84a;stroke-width:16;stroke-linejoin:round;opacity:0;filter:url(#nblur);transition:opacity .3s}
+#nav .isl.on .gl{opacity:1}
+#nav .isl.on .bd{stroke:#ffd84a;stroke-width:8}
+#nav text{fill:var(--mlb);font-size:40px;font-weight:700;letter-spacing:0!important;pointer-events:none;paint-order:stroke;stroke:var(--mfl);stroke-width:7px;stroke-linejoin:round}
+#nav .isl.on text{fill:#1a1a1a;stroke:#ffd84a;stroke-width:10px}
+#nav .brg line{stroke:var(--mbr);stroke-width:12;stroke-linecap:round}
+#nav .bgl line{stroke:var(--mbr);stroke-width:30;stroke-linecap:round;opacity:var(--mgl)}
+/* 聯絡資訊卡 */
+#ctc{position:fixed;inset:0;z-index:9998;align-items:center;justify-content:center;background:rgba(10,20,30,.55)}
+#ctc.show{display:flex}
+#ctc .box{position:relative;width:min(320px,86vw);box-sizing:border-box;padding:22px 20px 20px;border:5px solid #000;border-radius:10px;background:#f2e4bd;color:#2b2620;--ln:rgba(120,95,45,.32)}
+#ctc .x{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:18px;cursor:pointer;color:#2b2620}
+#ctc p{margin:12px 0;font-size:14px;line-height:1.7}
+#ctc .ls{display:flex;flex-direction:column;gap:10px}
+#ctc .lk{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:2px solid #000;border-radius:999px;background:#fff;color:#1a1a1a;font-size:15px;font-weight:700;text-decoration:none}
+#ctc .lk svg{width:20px;height:20px;flex:none}
+}
 </style>
 </head>
 <body>
 <aside id="side"></aside>
 <section id="cur"></section>
-<article id="reader"><button class="rx" data-a="rclose">✕ 關閉文章</button><div class="rh"><div class="chip" id="rtag"></div><h2 id="rtitle"></h2><div class="meta" id="rmeta"></div></div><div class="rb" id="rbody"></div></article>
+<article id="reader"><button class="rx" data-a="rclose"><span class="rxd">✕ 關閉文章</span><span class="rxm">← 返回列表</span></button><div class="rh"><div class="chip" id="rtag"></div><h2 id="rtitle"></h2><div class="meta" id="rmeta"></div></div><div class="rb" id="rbody"></div></article>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 // ============================================================
@@ -1307,7 +1362,7 @@ const ARTURL={};
 const grpName=i=>{const g=GR.find(g=>g.ix.includes(i));return g?g.name:'群島'};
 function renderSide(){
  const list=ORD.map(i=>{const s=ISL[i],u=ARTURL[s.num];return `<a class="art${i===cur?' on':''}" data-i="${i}" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:'href="#"'}><span class="tx"><b>${esc(s.name)}</b><small>${esc(ART[s.num]||'')}</small></span><span class="go">${u?'↗':'›'}</span></a>`}).join('');
- $('side').innerHTML=`<div class="kick">3D 導覽</div><div class="brand"><div class="ttl"><h1>四羽功房_鼎玉島</h1><button class="t${cur===-1?' on':''}" data-a="ov">全景</button></div><nav class="links" aria-label="聯絡與社群連結"><a class="lk" href="https://www.facebook.com/masa.aznable/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a><a class="lk" href="https://www.threads.com/@kabilankuwa" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a></nav></div><div class="intro"><p><b>羽毛</b>是身體結構、細節掌握。</p><p><b>羽翼</b>是運作機制、體能協作。</p><p><b>羽音</b>是現象範圍、對待呼應。</p><p><b>羽化</b>是消息盈虛、昇華質變。</p><p class="sum">此四羽為人體精準控制之法，成就鼎玉之身。</p></div><div class="btns"><button class="t${tour?' on':''}" data-a="tour">${tour?'停止導覽':'自動導覽'}</button></div>`}
+ $('side').innerHTML=`<div class="kick">3D 導覽</div><div class="brand"><div class="ttl"><h1>四羽功房_鼎玉島</h1><button class="t${cur===-1?' on':''}" data-a="ov">全景</button><button class="t ct" data-a="contact">聯絡資訊</button></div><nav class="links" aria-label="聯絡與社群連結"><a class="lk" href="https://www.facebook.com/masa.aznable/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a><a class="lk" href="https://www.threads.com/@kabilankuwa" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a></nav></div><div class="intro"><p><b>羽毛</b>是身體結構、細節掌握。</p><p><b>羽翼</b>是運作機制、體能協作。</p><p><b>羽音</b>是現象範圍、對待呼應。</p><p><b>羽化</b>是消息盈虛、昇華質變。</p><p class="sum">此四羽為人體精準控制之法，成就鼎玉之身。</p></div><div class="btns"><button class="t${tour?' on':''}" data-a="tour">${tour?'停止導覽':'自動導覽'}</button></div>`}
 const GDESC={'八段錦島':'以八段錦的動作為例，用奇經八脈之法練體器控制力，由經筋轉經絡感控十二正經的精氣流行。','太極拳島':'太極拳十三勢：一元兩儀四象八卦。太極拳十三式：八法五步。每一式皆有十三勢。八法四正練體，八法四隅練用，後法包含前法，於靠法總成。五步進退是對待，顧盼是領域，定是當下。','六藝島':'禮、樂、射、御、書、數為中國古代文人世家養成的學科，其基本在於對待、流行、身心控制、領導統御、文字的力量、通性與模式，透過力勁精氣神意息的訓練來獲得人體精準感控力，掌握六藝的根本而發展成全人。'};
 let reading=null,vo=0,voT=0;
 const isMob=()=>innerWidth<=900,SW=()=>Math.min(400,Math.max(280,innerWidth*.24));
@@ -1318,7 +1373,7 @@ function renderCur(){
  const gg=GR.find(g=>g.id===cur),s=cur>=0?ISL[cur]:null;let chip,intro,list,ttl;
  if(s){chip=s.name;intro=s.d;list=postsFor([cur]);ttl=`文章（${list.length}）`}
  else if(gg){chip=gg.name;intro=GDESC[gg.name]||(gg.name+'由 '+gg.ix.length+' 座島組成：'+gg.ix.map(i=>ISL[i].name).join('、')+'。');list=postsFor(gg.ix);ttl=`文章（${list.length}）`}
- else{chip='群島全景';intro='中央一師為核心價值，周圍群島為成就一師之法。點選任一座島，閱讀這座島的文章。';list=byDate().slice(0,8);ttl='最新文章'}
+ else{chip='群島全景';intro='中央一師為核心價值，周圍群島為成就一師之法。點選任一座島，閱讀這座島的文章。';list=byDate().slice(0,isPhone()?999:8);ttl=isPhone()?`全部文章（${list.length}）`:'最新文章'}
  $('cur').innerHTML=`<div><span class="chip">${esc(chip)}</span></div><p class="intro2">${esc(intro)}</p><div class="sec2">${ttl}</div><div class="plist">${list.length?list.map(p=>`<button class="pc${p.pinned===true&&(s||gg)?' pin':''}${p.i===reading?' on':''}" data-p="${p.i}"${p.summary?` title="${esc(p.summary)}"`:''}><b>${p.pinned===true&&(s||gg)?'<i class="pinb">📌 置頂</i>':''}${esc(p.title)}</b><span>${esc(p.date)}${s||gg?'':'　・　'+esc(p.tag)}</span></button>`).join(''):'<div class="none">這座島還沒有文章</div>'}</div>`}
 // 第二階段：開啟文章（島嶼移到右側 1/3、中央浮出紙質閱讀視窗）
 // content 支援 HTML（<img>、<a> 等）；空白行分段，已是區塊標籤（p、div、figure、img、h1–h6…）開頭的段落則原樣輸出
@@ -1332,26 +1387,60 @@ function closeRQ(){reading=null;$('reader').classList.remove('show')}
 function closePost(){if(reading===null)return;closeRQ();if(cur>=0)tg.d=cur?24:30;render()}
 // 視角位移：第一階段島嶼在左欄右側的中央；第二階段島嶼落在畫面最右側 1/3 的中央
 function stage(){voT=isMob()?0:(reading!==null?innerWidth/3:((cur>=0||cur<=-3)?(16+SW()+12)/2:0))}
-function render(){renderSide();renderCur();stage()}
+function render(){renderSide();renderCur();stage();navSync()}
 document.addEventListener('click',e=>{
  const pc=e.target.closest('[data-p]');if(pc){openPost(+pc.dataset.p);return}
  const it=e.target.closest('[data-i]'),gi=e.target.closest('[data-g]'),bt=e.target.closest('button[data-a]');
  if(it){if(it.tagName==='A'&&it.getAttribute('href')==='#')e.preventDefault();pick(+it.dataset.i,true);return}
  if(gi){tour=false;pickGroup(+gi.dataset.g);return}
- if(bt){if(bt.dataset.a==='rclose'){closePost();return}if(bt.dataset.a==='ov'){tour=false;overview()}else{tour=!tour;tourT=0;if(tour)pick(NEXT());else render()}}});
+ if(bt){if(bt.dataset.a==='contact'){toggleContact();return}if(bt.dataset.a==='rclose'){closePost();return}if(bt.dataset.a==='ov'){tour=false;overview()}else{tour=!tour;tourT=0;if(tour)pick(NEXT());else render()}}});
 function pick(i,manual){closeRQ();if(manual)tour=false;cur=i;const g=groups[i].position;tg.t.set(g.x,ISL[i].top*S*.5,g.z);tg.d=i?24:30;tg.ph=.95;sel.position.x=g.x;sel.position.z=g.z;sel.rotation.y=-(ISL[i].rot||0);sel.visible=true;render();labels.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('dim',k!==i)});portTag.classList.remove('on');portTag.classList.add('dim');GR.forEach(h=>{const a=h.ix.includes(i);h.tag.classList.toggle('on',a);h.tag.classList.toggle('dim',!a)})}
 function overview(){closeRQ();cur=-1;tg.t.copy(OV.t);tg.d=Math.min(220,OV.d*Math.max(1,1.6/cam.aspect));tg.ph=OV.ph;tg.th=0;sel.visible=false;labels.forEach(l=>l.classList.remove('on','dim'));portTag.classList.remove('on','dim');GR.forEach(h=>h.tag.classList.remove('on','dim'));render()}
+// ================= 手機版（寬度 ≤ 768px）：上／中／下三段式 =================
+// 上：精簡資訊列（標題＋全景＋聯絡資訊）；中：文章列表／全文閱讀（可獨立捲動）；下：25% 高的「俯視剪影」島嶼導航。
+// 手機版不繪製 3D 場景（省電），改畫下面這張與天色連動的俯視剪影地圖（SVG）；電腦版（> 768px）完全不受影響。
+// 地圖資料直接取自 ISL（島心座標、旋轉）與橋（距離 < 180 cm 的島兩兩相連），點島嶼＝呼叫 pick(i)，與電腦版共用同一套文章篩選。
+const PHONE=matchMedia('(max-width:768px)'),isPhone=()=>PHONE.matches;
+const NAVEL=document.createElement('div');NAVEL.id='nav';document.body.appendChild(NAVEL);
+(function(){
+ const R=80,act=ISL.map((_,i)=>i).filter(i=>!ISL[i].off);
+ // 整張地圖「斜躺」：旋轉到「禮 → 人劍合一島」這條線成為水平，並貼在底部；島群在這條線的上方
+ const A=ISL.find(s=>s.name==='禮'),B=ISL.find(s=>s.name==='人劍合一島'),ry=(c,t)=>c[0]*Math.sin(-t)+c[1]*Math.cos(-t);
+ let th=A&&B?Math.atan2(B.c[1]-A.c[1],B.c[0]-A.c[0]):0;
+ if(A&&B&&act.some(i=>ry(ISL[i].c,th)<ry(A.c,th)-1))th+=Math.PI; // 若島群落在線的下方就再轉 180°
+ const cs=Math.cos(-th),sn=Math.sin(-th),rc=i=>{const c=ISL[i].c;return[c[0]*cs-c[1]*sn,c[0]*sn+c[1]*cs]}, // 旋轉後的島心（北在上）
+  pt=(i,k)=>{const[cx,cy]=rc(i),a=k*Math.PI/3-(ISL[i].rot||0)-th;return[cx+R*Math.cos(a),-(cy+R*Math.sin(a))]}; // SVG 的 y 軸反向
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ act.forEach(i=>{for(let k=0;k<6;k++){const[x,y]=pt(i,k);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
+ const P=14,vb=[x0-P,y0-P,x1-x0+2*P,y1-y0+P+18];let br='',hx=''; // 左右上留 14、底部只留 18（島群幾乎貼底，剛好容納描邊與選取光暈）
+ act.forEach(i=>act.forEach(j=>{if(j<=i)return;const a=ISL[i].c,b=ISL[j].c;if(Math.hypot(a[0]-b[0],a[1]-b[1])>=180)return;const p=rc(i),q=rc(j);br+=`<line x1="${p[0].toFixed(1)}" y1="${(-p[1]).toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${(-q[1]).toFixed(1)}"/>`}));
+ act.forEach(i=>{const s=ISL[i],c=rc(i),pts=[0,1,2,3,4,5].map(k=>pt(i,k).map(v=>v.toFixed(1)).join(',')).join(' '),ch=[...s.name],m=ch.length<=3?ch.length:Math.ceil(ch.length/2),ls=ch.length<=3?[s.name]:[ch.slice(0,m).join(''),ch.slice(m).join('')]; // 名稱超過 3 字就分兩行
+  hx+=`<g class="isl" data-i="${i}" role="button" aria-label="${esc(s.name)}"><polygon class="gl" points="${pts}"/><polygon class="bd" points="${pts}"/><text text-anchor="middle">${ls.map((t,k)=>`<tspan x="${c[0].toFixed(1)}" y="${(-c[1]+15+(k-(ls.length-1)/2)*44).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text></g>`});
+ NAVEL.innerHTML=`<svg viewBox="${vb.map(v=>v.toFixed(0)).join(' ')}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="島嶼導航"><defs><filter id="nblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs><g class="bgl">${br}</g><g class="brg">${br}</g>${hx}</svg>`;
+})();
+let navLast=null;
+function navSync(){NAVEL.querySelectorAll('.isl').forEach(g=>g.classList.toggle('on',+g.dataset.i===cur));if(navLast!==cur){navLast=cur;$('cur').scrollTop=0}} // 地圖高亮目前島嶼；換島時文章列表回到頂端
+// 聯絡資訊卡（手機版上方欄的「聯絡資訊」鈕）：內容直接取自上方欄的社群連結
+let CTEL=null;
+function toggleContact(force){
+ if(!CTEL){CTEL=document.createElement('div');CTEL.id='ctc';CTEL.innerHTML='<div class="box"><button type="button" class="x" aria-label="關閉">✕</button><div class="chip">聯絡資訊</div><p>歡迎透過社群與我聯絡：</p><nav class="ls"></nav></div>';
+  CTEL.addEventListener('click',e=>{if(e.target===CTEL||e.target.closest('.x'))toggleContact(false)});document.body.appendChild(CTEL)}
+ const on=force===undefined?!CTEL.classList.contains('show'):force;
+ if(on){const src=document.querySelector('#side .links');CTEL.querySelector('.ls').innerHTML=src?src.innerHTML:''}
+ CTEL.classList.toggle('show',on)}
+(PHONE.addEventListener?PHONE.addEventListener.bind(PHONE,'change'):PHONE.addListener.bind(PHONE))(()=>{tour=false;toggleContact(false);resize();render()}); // 跨過 768px 時（例如旋轉螢幕）重新排版
+
 // ================= 時間與天色循環系統＋島嶼角落路燈 =================
 // 四個時段依序循環：清晨 → 白天 → 黃昏 → 晚上；每 15 分鐘自動切換，顏色與光線在約 4 秒內平滑漸變。
 // 黃昏與晚上路燈、一師島小屋／射島小屋／古堡的窗戶自動點亮；清晨與白天熄滅。
 const SKP=[
- {name:'清晨',icon:'🌅',sky:0xf3d5e6,hs:0xffe6f0,hg:0x9a8fc4,hi:.85,sc:0xffc79a,si:.9, sp:[-40,14,26],sea:0xf7d3ea,lamp:0,star:0,glow:1},
- {name:'白天',icon:'☀️',sky:0xdff3ff,hs:0xffffff,hg:0x5fb0d4,hi:.95,sc:0xffffff,si:1.1,sp:[25,40,20], sea:0xffffff,lamp:0,star:0,glow:1},
- {name:'黃昏',icon:'🌇',sky:0xf6ad72,hs:0xffd7a8,hg:0x8d5f82,hi:.85,sc:0xff9a4a,si:.95,sp:[40,12,-30],sea:0xffc0a0,lamp:1,star:0,glow:1.5},
- {name:'晚上',icon:'🌙',sky:0x0d1b3d,hs:0x5a73b8,hg:0x0c1a38,hi:.5, sc:0x93a9ff,si:.4, sp:[-20,38,-25],sea:0x2c4b86,lamp:1,star:1,glow:2.6}];
-const SKC=k=>({sky:new THREE.Color(k.sky),hs:new THREE.Color(k.hs),hg:new THREE.Color(k.hg),sc:new THREE.Color(k.sc),sea:new THREE.Color(k.sea),sp:new THREE.Vector3(...k.sp),hi:k.hi,si:k.si,lamp:k.lamp,star:k.star,glow:k.glow});
-const skCopy=a=>({sky:a.sky.clone(),hs:a.hs.clone(),hg:a.hg.clone(),sc:a.sc.clone(),sea:a.sea.clone(),sp:a.sp.clone(),hi:a.hi,si:a.si,lamp:a.lamp,star:a.star,glow:a.glow});
-const skMix=(o,a,b,k)=>{['sky','hs','hg','sc','sea'].forEach(n=>o[n].copy(a[n]).lerp(b[n],k));o.sp.copy(a.sp).lerp(b.sp,k);['hi','si','lamp','star','glow'].forEach(n=>o[n]=a[n]+(b[n]-a[n])*k)};
+ {name:'清晨',icon:'🌅',sky:0xf3d5e6,hs:0xffe6f0,hg:0x9a8fc4,hi:.85,sc:0xffc79a,si:.9, sp:[-40,14,26],sea:0xf7d3ea,mb:0xefd0e2,mf:0xfff4fa,ms:0xb89ac8,mr:0xffc98a,ml:0x5a4470,lamp:0,star:0,glow:1},
+ {name:'白天',icon:'☀️',sky:0xdff3ff,hs:0xffffff,hg:0x5fb0d4,hi:.95,sc:0xffffff,si:1.1,sp:[25,40,20], sea:0xffffff,mb:0xcdeaf8,mf:0xffffff,ms:0x86bdd9,mr:0x8fd0ee,ml:0x1d4d63,lamp:0,star:0,glow:1},
+ {name:'黃昏',icon:'🌇',sky:0xf6ad72,hs:0xffd7a8,hg:0x8d5f82,hi:.85,sc:0xff9a4a,si:.95,sp:[40,12,-30],sea:0xffc0a0,mb:0xf4a567,mf:0x6e4660,ms:0xffd49a,mr:0xffeaa6,ml:0xfff0cf,lamp:1,star:0,glow:1.5},
+ {name:'晚上',icon:'🌙',sky:0x0d1b3d,hs:0x5a73b8,hg:0x0c1a38,hi:.5, sc:0x93a9ff,si:.4, sp:[-20,38,-25],sea:0x2c4b86,mb:0x0a1530,mf:0x15264d,ms:0x7494de,mr:0xffc266,ml:0xd5e4ff,lamp:1,star:1,glow:2.6}];
+const SKC=k=>({sky:new THREE.Color(k.sky),hs:new THREE.Color(k.hs),hg:new THREE.Color(k.hg),sc:new THREE.Color(k.sc),sea:new THREE.Color(k.sea),mb:new THREE.Color(k.mb),mf:new THREE.Color(k.mf),ms:new THREE.Color(k.ms),mr:new THREE.Color(k.mr),ml:new THREE.Color(k.ml),sp:new THREE.Vector3(...k.sp),hi:k.hi,si:k.si,lamp:k.lamp,star:k.star,glow:k.glow});
+const skCopy=a=>({sky:a.sky.clone(),hs:a.hs.clone(),hg:a.hg.clone(),sc:a.sc.clone(),sea:a.sea.clone(),mb:a.mb.clone(),mf:a.mf.clone(),ms:a.ms.clone(),mr:a.mr.clone(),ml:a.ml.clone(),sp:a.sp.clone(),hi:a.hi,si:a.si,lamp:a.lamp,star:a.star,glow:a.glow});
+const skMix=(o,a,b,k)=>{['sky','hs','hg','sc','sea','mb','mf','ms','mr','ml'].forEach(n=>o[n].copy(a[n]).lerp(b[n],k));o.sp.copy(a.sp).lerp(b.sp,k);['hi','si','lamp','star','glow'].forEach(n=>o[n]=a[n]+(b[n]-a[n])*k)};
 const SKS={i:1,cs:SKC(SKP[1]),from:null,to:null,t0:0,auto:performance.now(),last:performance.now(),done:true,DUR:4000,AUTO:15*60*1000};
 
 // 星星（只在晚上出現，跟著鏡頭位置，永遠在天頂半球）
@@ -1400,6 +1489,7 @@ function skApply(){const c=SKS.cs;
  hemi.color.copy(c.hs);hemi.groundColor.copy(c.hg);hemi.intensity=c.hi;
  sun.color.copy(c.sc);sun.intensity=c.si;sun.position.copy(c.sp);
  water.material.color.copy(c.sea);
+ {const n=NAVEL.style,h=k=>'#'+c[k].getHexString();n.setProperty('--mbg',h('mb'));n.setProperty('--mfl',h('mf'));n.setProperty('--mst',h('ms'));n.setProperty('--mbr',h('mr'));n.setProperty('--mlb',h('ml'));n.setProperty('--mgl',String(Math.min(.55,.2*c.glow)))} // 手機版剪影地圖配色
  lampM.emissiveIntensity=1.7*c.lamp;lampM.color.copy(LAMP_OFF).lerp(LAMP_ON,c.lamp);haloM.opacity=.9*c.lamp;glowM.opacity=.85*c.lamp;
  winG.emissiveIntensity=1.3*c.lamp;winG.color.copy(WG_OFF).lerp(WG_ON,c.lamp);winK.emissiveIntensity=1.5*c.lamp;winK.color.copy(WK_OFF).lerp(WK_ON,c.lamp);winHaloM.opacity=.8*c.lamp; // 建築窗戶（一師島小屋、射島小屋、古堡）
  starM.opacity=c.star;stars.visible=c.star>.01}
@@ -1417,6 +1507,7 @@ render();
 const tmp=new THREE.Vector3();
 function frame(ms){
  const t=ms/1000;
+ if(isPhone()){skyTick();requestAnimationFrame(frame);return} // 手機版：不繪製 3D，只更新天色（地圖配色）
  // 漫畫海面：水波線條緩緩流動
  seaT.offset.set((t*.012)%1,(t*.007)%1);
  // 浮動
@@ -1441,7 +1532,7 @@ function frame(ms){
 st.d=tg.d=Math.min(220,OV.d*Math.max(1,1.6/cam.aspect));
 loadArticles();
 requestAnimationFrame(frame);
-addEventListener('keydown',e=>{if(e.key==='Escape')closePost()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closePost();toggleContact(false)}});
 </script>
 </body>
 </html>
